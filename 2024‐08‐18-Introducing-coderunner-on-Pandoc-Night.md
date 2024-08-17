@@ -331,7 +331,7 @@ ctx.opts.eval.expr = true
 
 -- epxrエンジンで使いたい関数の定義
 function gh(x)
-    return {pandoc.Link(x, "https://github.com/" .. x)}
+    return pandoc.Link(x, "https://github.com/" .. x)
 end
 ```
 ````
