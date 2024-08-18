@@ -2,6 +2,10 @@
 
 ## 文書作成をプログラミングできるフレームワークいろいろ
 
+### LaTeX
+
+言わずとしれたやつ
+
 ### knitr
 
 汎用動的文書作成ツール
@@ -123,10 +127,10 @@ Markdownの中にReactやVueのコンポーネントを埋め込める
 
     ```` markdown
     ```{lua eval=true}
-    return { pandoc.BulletList({
+    return pandoc.BulletList({
         pandoc.Plain({ pandoc.Str("foo") }),
         pandoc.Plain({ pandoc.Str("bar") })
-    })}
+    })
     ```
     ````
 
