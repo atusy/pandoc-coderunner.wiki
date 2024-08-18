@@ -373,10 +373,10 @@ ctx.opts.eval.template = true
     $foo$
     ```
 
-    ```{.tempalte key="hoge" params='{ "foo": "bar" }'}
+    ```{.tempalte ref="hoge" params='{ "foo": "bar" }'}
     ```
 
-    ```{.tempalte key="hoge" params='{ "foo": "buzz" }'}
+    ```{.tempalte ref="hoge" params='{ "foo": "buzz" }'}
     ```
 
 # ENJOY
