@@ -91,7 +91,7 @@ Markdownの中にReactやVueのコンポーネントを埋め込める
 
 ### `eval=true`なコードの実行結果を反映できる
 
-同等の内容ならPandocが解釈可能な任意の入力形式を使える
+Markdownに限らずdjotなども対応
 
 -   コードブロック
 
