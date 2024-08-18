@@ -354,14 +354,31 @@ fuga
 
 ```` markdown
 ``` {.lua eval=true}
-ctx.opts.engines.template = function(code, env)
-    local template = code.text
-    local compiled = pandoc.template.compile(template)
-    local params = pandoc.json.decode(code.attributes.params)
-    local ret = pandoc.template.apply(compiled, params):render()
-    return ret
+ctx.opts.engines.template = function(code)
+    return pandoc.template.apply(
+        pandoc.template.compile(code.text),
+        pandoc.json.decode(code.attributes.params)
+    ):render()
 end
 
 ctx.opts.eval.template = true
 ```
 ````
+
+##### 補足
+
+これだけだと弱いけど、も少し強化して、定義済みのテンプレートを再利用可能にすると便利かも？
+
+    ```{.template #hoge eval=false}
+    $foo$
+    ```
+
+    ```{.tempalte key="hoge" params='{ "foo": "bar" }'}
+    ```
+
+    ```{.tempalte key="hoge" params='{ "foo": "buzz" }'}
+    ```
+
+# ENJOY
+
+コードが実行できると世界が広がりそうですね
