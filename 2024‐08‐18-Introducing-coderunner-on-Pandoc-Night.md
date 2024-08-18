@@ -339,3 +339,29 @@ function gh(x)
 end
 ```
 ````
+
+#### templateエンジン
+
+PandocのTemplateを展開するエンジン
+
+fuga
+
+- a
+- b
+- c
+
+##### 実装
+
+```` markdown
+``` {.lua eval=true}
+ctx.opts.engines.template = function(code, env)
+    local template = code.text
+    local compiled = pandoc.template.compile(template)
+    local params = pandoc.json.decode(code.attributes.params)
+    local ret = pandoc.template.apply(compiled, params):render()
+    return ret
+end
+
+ctx.opts.eval.template = true
+```
+````
