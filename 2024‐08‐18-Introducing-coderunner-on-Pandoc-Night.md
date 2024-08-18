@@ -140,7 +140,8 @@ Markdownに限らずdjotなども対応
 
     ```` markdown
     ```{lua eval=true}
-    foo = "foo"
+    x = "foo"
+
     function f()
         return "foo"
     end
