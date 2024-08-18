@@ -103,7 +103,7 @@ Markdownに限らずdjotなども対応
 -   コードブロック
 
     ```` markdown
-    ```{lua eval=true}
+    ```{.lua eval=true}
     x = "hoge"
     return x
     ```
@@ -112,7 +112,7 @@ Markdownに限らずdjotなども対応
 -   インラインコード
 
     ``` markdown
-    コードブロックで定義した変数を`x`{lua eval=true}で展開
+    コードブロックで定義した変数を`x`{.lua eval=true}で展開
     ```
 
 ### 実行結果として文字列とPandoc's ASTをサポート
@@ -122,7 +122,7 @@ Markdownに限らずdjotなども対応
     出力がMarkdownならMarkdown形式の文字列を返せばOK
 
     ```` markdown
-    ```{lua eval=true}
+    ```{.lua eval=true}
     return "- foo\
     - bar"
     ```
@@ -133,7 +133,7 @@ Markdownに限らずdjotなども対応
     出力形式に依存しないし、インデントの深さやバッククォートの数を気にしなくていい
 
     ```` markdown
-    ```{lua eval=true}
+    ```{.lua eval=true}
     return pandoc.BulletList({
         pandoc.Plain({ pandoc.Str("foo") }),
         pandoc.Plain({ pandoc.Str("bar") })
@@ -146,7 +146,7 @@ Markdownに限らずdjotなども対応
 -   定義
 
     ```` markdown
-    ```{lua eval=true}
+    ```{.lua eval=true}
     x = "foo"
 
     function f()
@@ -158,8 +158,8 @@ Markdownに限らずdjotなども対応
 -   利用
 
     ``` markdown
-    - `return x`{lua eval=true}
-    - `return f()`{lua eval=true}
+    - `return x`{.lua eval=true}
+    - `return f()`{.lua eval=true}
     ```
 
 ### 入力したドキュメントにアクセスできる
@@ -175,7 +175,7 @@ Markdownに限らずdjotなども対応
 -   利用
 
     ``` markdown
-    `return ctx.meta.title`{lua eval=true}
+    `return ctx.meta.title`{.lua eval=true}
     ```
 
 ## PoC
@@ -352,6 +352,16 @@ end
 
 PandocのTemplateを展開するエンジン
 
+```` markdown
+```{.template params='{ "hoge": "fuga", "array": ["a", "b", "c"] }'}
+$hoge$
+
+$for(array)$
+- $array$
+$endfor$
+```
+````
+
 fuga
 
 - a
@@ -381,10 +391,10 @@ ctx.opts.eval.template = true
     $foo$
     ```
 
-    ```{.template key="hoge" params='{ "foo": "bar" }'}
+    ```{.template ref="hoge" params='{ "foo": "bar" }'}
     ```
 
-    ```{.template key="hoge" params='{ "foo": "buzz" }'}
+    ```{.template ref="hoge" params='{ "foo": "buzz" }'}
     ```
 
 # ENJOY
